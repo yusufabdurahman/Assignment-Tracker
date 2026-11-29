@@ -1,0 +1,33 @@
+/* DueBoard custom theme, layered on top of Bootstrap 5.3.3 */
+:root { --ink: #14213d; --accent: #f4a300; --paper: #f5f3ee; }
+
+body { background: var(--paper); color: var(--ink); font-family: "Segoe UI", system-ui, sans-serif; }
+
+/* Header and footer */
+.site-nav { background: var(--ink); border-bottom: 4px solid var(--accent); }
+.navbar-brand { font-weight: 800; font-size: 1.5rem; }
+.navbar-brand span { color: var(--accent); }
+.site-footer { background: var(--ink); color: #d9dde8; }
+
+/* Buttons */
+.btn-accent { background: var(--accent); color: var(--ink); font-weight: 600; }
+.btn-accent:hover, .btn-accent:focus { background: #d88f00; color: var(--ink); }
+.btn-google { background: #fff; border: 1px solid #747775; }
+.btn-google:hover { background: #eef2f8; }
+
+/* Splash page */
+.hero { background: linear-gradient(135deg, var(--ink), #2b4c7e); color: #fff; padding: 6rem 0; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 800; }
+.feature { background: #fff; border-top: 4px solid var(--accent); padding: 1.5rem; height: 100%; }
+.feature h2 { font-size: 1.25rem; }
+
+/* Panels and directory cards */
+.narrow { max-width: 620px; }
+.panel { background: #fff; border-radius: 10px; padding: 2rem; box-shadow: 0 4px 18px rgba(20, 33, 61, .08); }
+.entry { background: #fff; border-left: 7px solid #8d99ae; border-radius: 8px; padding: 1.25rem; height: 100%; box-shadow: 0 3px 12px rgba(20, 33, 61, .08); overflow-wrap: anywhere; }
+.entry h2 { font-size: 1.2rem; font-weight: 700; }
+.entry .course { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; margin-bottom: .25rem; color: #52617a; }
+.entry .notes { white-space: pre-line; }
+.priority-high { border-left-color: #c1121f; }
+.priority-medium { border-left-color: var(--accent); }
+.priority-low { border-left-color: #2a9d8f; }

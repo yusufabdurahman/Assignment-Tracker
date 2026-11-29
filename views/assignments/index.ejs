@@ -1,0 +1,73 @@
+<%- include('../partials/header') %>
+<div class="container mt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <h1 class="h2 mb-0">Assignment Directory</h1>
+    <% if (currentUser) { %>
+      <a class="btn btn-accent" href="/assignments/new">+ Add Assignment</a>
+    <% } else { %>
+      <a href="/login">Sign in to add assignments</a>
+    <% } %>
+  </div>
+
+  <% if (!assignments.length) { %>
+    <div class="panel text-center">No assignments yet.</div>
+  <% } %>
+
+  <div class="row g-3">
+    <% assignments.forEach((a) => { %>
+      <% const due = a.dueDate.toISOString().slice(0, 10); %>
+      <% const overdue = due < today && a.status !== 'Completed'; %>
+      <% const mine = currentUser && a.owner && a.owner._id.equals(currentUser._id); %>
+      <div class="col-md-6 col-lg-4">
+        <article class="entry priority-<%= a.priority.toLowerCase() %>">
+          <p class="course"><%= a.course %></p>
+          <h2><%= a.title %></h2>
+          <p class="mb-2">Due <strong><%= due %></strong>
+            <% if (overdue) { %><span class="badge text-bg-danger">Overdue</span><% } %></p>
+          <p class="mb-2">
+            <span class="badge text-bg-secondary"><%= a.status %></span>
+            <span class="badge text-bg-light border"><%= a.priority %> priority</span>
+          </p>
+          <% if (a.notes) { %><p class="notes"><%= a.notes %></p><% } %>
+          <p class="small text-muted">Added by <%= a.owner ? a.owner.displayName : 'Unknown' %></p>
+          <% if (mine) { %>
+            <a class="btn btn-sm btn-outline-primary" href="/assignments/<%= a.id %>/edit">Edit</a>
+            <button type="button" class="btn btn-sm btn-outline-danger" data-bs-toggle="modal" data-bs-target="#deleteModal"
+                    data-id="<%= a.id %>" data-title="<%= a.title %>">Delete</button>
+          <% } %>
+        </article>
+      </div>
+    <% }) %>
+  </div>
+</div>
+
+<% if (currentUser) { %>
+<!-- Delete confirmation message -->
+<div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteHeading" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title h5" id="deleteHeading">Confirm delete</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">Are you sure you want to delete <strong id="deleteTitle"></strong>? This cannot be undone.</div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <form id="deleteForm" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button class="btn btn-danger">Yes, delete</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // Point the confirmation form at whichever record was clicked
+  document.getElementById('deleteModal').addEventListener('show.bs.modal', (event) => {
+    const { id, title } = event.relatedTarget.dataset;
+    document.getElementById('deleteTitle').textContent = title;
+    document.getElementById('deleteForm').action = `/assignments/${id}/delete`;
+  });
+</script>
+<% } %>
+<%- include('../partials/footer') %>

@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<!-- Splash page -->
+<section class="hero">
+  <div class="container">
+    <h1>Every deadline, on one board.</h1>
+    <p class="lead">Browse the assignment directory. Sign in with Google or GitHub to add and manage your own.</p>
+    <a class="btn btn-accent btn-lg me-2" href="/assignments">View directory</a>
+    <% if (!currentUser) { %><a class="btn btn-outline-light btn-lg" href="/login">Sign in</a><% } %>
+  </div>
+</section>
+<section class="container mt-5">
+  <div class="row g-4">
+    <div class="col-md-4"><div class="feature"><h2>Browse</h2><p>Anyone can see what is due, sorted by date.</p></div></div>
+    <div class="col-md-4"><div class="feature"><h2>Manage</h2><p>Add, edit and delete the assignments you created.</p></div></div>
+    <div class="col-md-4"><div class="feature"><h2>Stay secure</h2><p>Sign in with an account you already have. DueBoard stores no passwords.</p></div></div>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,35 @@
+<%- include('../partials/header') %>
+<% const due = assignment.dueDate instanceof Date ? assignment.dueDate.toISOString().slice(0, 10) : (assignment.dueDate || ''); %>
+<div class="container narrow mt-4">
+  <div class="panel">
+    <h1 class="h3"><%= heading %></h1>
+    <p class="small text-muted">Entries are public, so leave out private information.</p>
+    <% if (errors.length) { %>
+      <div class="alert alert-danger"><ul class="mb-0"><% errors.forEach((e) => { %><li><%= e %></li><% }) %></ul></div>
+    <% } %>
+    <form method="post" action="<%= action %>">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="mb-3"><label class="form-label" for="title">Title</label>
+        <input class="form-control" id="title" name="title" maxlength="100" required value="<%= assignment.title || '' %>"></div>
+      <div class="mb-3"><label class="form-label" for="course">Course</label>
+        <input class="form-control" id="course" name="course" maxlength="60" required value="<%= assignment.course || '' %>"></div>
+      <div class="mb-3"><label class="form-label" for="dueDate">Due date</label>
+        <input class="form-control" type="date" id="dueDate" name="dueDate" required value="<%= due %>"></div>
+      <div class="row">
+        <div class="col-sm-6 mb-3"><label class="form-label" for="priority">Priority</label>
+          <select class="form-select" id="priority" name="priority">
+            <% priorities.forEach((p) => { %><option <%= (assignment.priority || 'Medium') === p ? 'selected' : '' %>><%= p %></option><% }) %>
+          </select></div>
+        <div class="col-sm-6 mb-3"><label class="form-label" for="status">Status</label>
+          <select class="form-select" id="status" name="status">
+            <% statuses.forEach((s) => { %><option <%= assignment.status === s ? 'selected' : '' %>><%= s %></option><% }) %>
+          </select></div>
+      </div>
+      <div class="mb-3"><label class="form-label" for="notes">Notes (optional)</label>
+        <textarea class="form-control" id="notes" name="notes" rows="3" maxlength="500"><%= assignment.notes || '' %></textarea></div>
+      <button class="btn btn-accent">Save</button>
+      <a class="btn btn-link" href="/assignments">Cancel</a>
+    </form>
+  </div>
+</div>
+<%- include('../partials/footer') %>
