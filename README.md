@@ -2,36 +2,74 @@
 
 A secure CRUD web app for INFR3120, built with Node.js, Express, MongoDB, Mongoose and EJS.
 
-**Live site:** _add your Render link here_
+## Links
+
+**Live site:** https://assignment-tracker-qrpo.onrender.com
+
+**Assignment directory:** https://assignment-tracker-qrpo.onrender.com/assignments
+
+**Sign-in page:** https://assignment-tracker-qrpo.onrender.com/login
+
+**Privacy policy:** https://assignment-tracker-qrpo.onrender.com/privacy
+
+**GitHub repository:** https://github.com/yusufabdurahman/Assignment-Tracker
+
+**Project plan:** [Project_Plan.docx](docs/Project_Plan.docx)
 
 ## Features
-- Public splash page and assignment directory
-- Sign in with Google or GitHub (Passport, OAuth 2.0)
-- Only signed-in users can create, update or delete, and only their own records
-- Delete confirmation pop-up
-- CSRF protection, HTTP-only cookies, sessions stored in MongoDB, server-side validation
 
-## Styling references
-- [Bootstrap 5.3.3](https://getbootstrap.com) (third-party, via jsDelivr), also referenced in `views/partials/header.ejs`
-- `public/css/style.css` is custom CSS written for this project
+Public splash page and assignment directory
 
-## Structure
-`config/` settings, database and Passport; `models/`; `controllers/`; `routes/`; `middleware/` access control and CSRF; `views/`; `public/`.
+Sign in with Google or GitHub (Passport, OAuth 2.0)
 
-Secrets live only in `.env` (git-ignored). `config/` reads them and contains no passwords. The project plan is in `docs/Project_Plan.docx`.
+Only signed-in users can create, update or delete, and only their own records
 
-## Run locally (Node 20+)
-1. `npm install`
-2. Copy `.env.example` to `.env` and fill it in.
-3. `npm start`, then open http://localhost:3000
+Delete confirmation pop-up
 
-## Setup and deployment
-1. **MongoDB Atlas** (mongodb.com): create a free cluster and a database user. Copy the Node.js connection string into `MONGODB_URI`, replace the password placeholder, and add the database name `dueboard` before the `?`. Under Network Access, add Render's outbound IP addresses. If you use `0.0.0.0/0` (any address), use a long random database password.
-2. **Session secret:** run `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`.
-3. **GitHub:** push to a public repository. Check that `.env` is not listed. Run `npm install` first and commit `package-lock.json`.
-4. **Render:** New > Web Service > pick the repo. Build command `npm install`, start command `npm start`. Add every variable from `.env.example`, plus `NODE_ENV=production`. Set `BASE_URL` to your Render URL with no trailing slash.
-5. **Google** (console.cloud.google.com): set up the OAuth consent screen (Google Auth Platform) for external users, then create an OAuth client of type Web application. Add the redirect URI `https://YOUR-APP.onrender.com/auth/google/callback`. **Publish the app**, or add your marker as a test user; in testing mode only listed users can sign in.
-6. **GitHub OAuth** (Settings > Developer settings > OAuth Apps): set the homepage to your Render URL and the callback to `https://YOUR-APP.onrender.com/auth/github/callback`.
-7. Put both client IDs and secrets into Render, then redeploy.
+CSRF protection, HTTP-only cookies, sessions stored in MongoDB and server-side validation
 
-For local sign-in, add `http://localhost:3000/auth/google/callback` to the Google client. Create a second GitHub OAuth app for the localhost callback. Leave `NODE_ENV` unset locally.
+## Styling References
+
+**Bootstrap 5.3.3** (third-party, loaded through jsDelivr and referenced in `views/partials/header.ejs`): https://getbootstrap.com
+
+**Custom CSS:** `public/css/style.css` contains the custom styling for this project
+
+## Project Structure
+
+**config/** Settings, database and Passport
+
+**models/** Mongoose data models
+
+**controllers/** Application logic
+
+**routes/** Page and sign-in routes
+
+**middleware/** Access control and CSRF protection
+
+**views/** EJS templates
+
+**public/** CSS file
+
+Secrets are stored in `.env` locally (ignored by Git) and in Render environment variables. The files in `config/` contain no passwords.
+
+## Run Locally (Node 20+)
+
+**Step 1:** Run `npm install`
+
+**Step 2:** Copy `.env.example` to `.env` and fill it in
+
+**Step 3:** For local sign-in, set up localhost callback addresses (see below)
+
+**Step 4:** Run `npm start`, then open http://localhost:3000
+
+For Google, add `http://localhost:3000/auth/google/callback` as a redirect URI. For GitHub, create a second OAuth app with the callback `http://localhost:3000/auth/github/callback` and use its ID and secret locally. Leave `NODE_ENV` unset.
+
+## Deployment
+
+**MongoDB Atlas:** Create a cluster and database user, set `MONGODB_URI` with the database name `dueboard`, and allow Render to connect under Network Access
+
+**Render:** Use build command `npm install` and start command `npm start`. Add the variables from `.env.example`, set `NODE_ENV=production`, and set `BASE_URL` to the live site address with no trailing slash
+
+**Google redirect URI:** `https://assignment-tracker-qrpo.onrender.com/auth/google/callback`
+
+**GitHub callback URL:** `https://assignment-tracker-qrpo.onrender.com/auth/github/callback`
